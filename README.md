@@ -14,3 +14,19 @@ Can a short rule dictionary capture a nonlinear relationship more accurately tha
 The interaction was deliberately present in the simulation. This is not evidence of superiority on real educational data, nor a full implementation of PRE. It is a small introduction to rule-based statistical learning inspired by [Fokkema (2020)](https://doi.org/10.18637/jss.v092.i12).
 
 Run: `pip install -r requirements.txt`, then `python run.py`. Outputs include held-out RMSE, coefficients and a plot. The data are fictional.
+
+## Extended study · sampling variability
+
+The pilot uses a single split. To investigate whether its findings recur, `study.py` runs 30 independently generated training samples at each of three sample sizes (90 paired fits). A fixed grid of nine interaction rules is specified before fitting and LASSO tuning uses five-fold CV within each training sample. Each replicate has a separately generated test set of 1,000 observations.
+
+| Training n | Linear RMSE | Rule RMSE | Paired gain (mean ± SD) |
+|---:|---:|---:|---:|
+| 100 | 1.8133 | 1.0245 | 0.7888 ± 0.0470 |
+| 300 | 1.7850 | 1.0171 | 0.7679 ± 0.0311 |
+| 700 | 1.7778 | 1.0043 | 0.7736 ± 0.0242 |
+
+![Extended study](study_results/study.svg)
+
+The true interaction was selected in every replicate. However, the dictionary includes the true thresholds by design, so the exercise cannot establish rule recovery superiority in unknown data. Selection frequencies are descriptive; they are not inferential probabilities. This is a restricted educational analogue of the sparsity principle in PRE, not a replacement for the tree-derived PRE method.
+
+Run `python study.py` to reproduce the extended study. See `study_results/replicates.csv` and `study_results/selection_frequency.csv` for the complete results.
