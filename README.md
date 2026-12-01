@@ -52,3 +52,12 @@ The R workflow also runs in GitHub Actions. Numerical results should be interpre
 Run `python study.py` for the extended study and `python tests/test_reproducibility.py` for the regression checks. The tests regenerate both experiments in an isolated temporary directory and compare every committed numerical CSV against the new output (relative tolerance 1e-7, absolute tolerance 1e-9); they also check the expected replicate count and generated figures. Both checks passed locally with Python 3.12.14 and the pinned dependencies. CI repeats these checks in GitHub Actions.
 
 The experiments are educational simulations; no claims of novel algorithms, publication, or real-world validity are made. Code and analysis were prepared with AI assistance and should be independently reviewed before academic use.
+
+
+## Empirical study · real data
+
+[Student Performance, UCI](https://doi.org/10.24432/C5TG7T), mathematics subset (395 records). Thirty random holdouts compare a mean baseline (RMSE 4.5726), linear model (4.3130), and fixed sparse-rule model (4.3174). Only study time, travel time and prior failures enter the model; earlier grades are excluded. The synthetic advantage did not reproduce here. This is an informative negative result; the fixed dictionary is not the R PRE implementation, the feature set is restricted, and test sets overlap. Not a student-screening system.
+
+![Empirical study](empirical_results/empirical.svg)
+
+Reproduce with `python empirical.py` and `python tests/test_empirical.py`. The script retrieves the documented public mirror and verifies its normalized SHA-256 fingerprint; alternatively, pass the matching CSV path as the first argument and set DATA_FILE to that path when running the tests. Raw records are not included in this repository. Both empirical tests passed locally; for external datasets the verified local file was supplied. This is a literature-informed empirical project, not a claim of a previously unpublished method.
