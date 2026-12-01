@@ -30,3 +30,18 @@ The pilot uses a single split. To investigate whether its findings recur, `study
 The true interaction was selected in every replicate. However, the dictionary includes the true thresholds by design, so the exercise cannot establish rule recovery superiority in unknown data. Selection frequencies are descriptive; they are not inferential probabilities. This is a restricted educational analogue of the sparsity principle in PRE, not a replacement for the tree-derived PRE method.
 
 Run `python study.py` to reproduce the extended study. See `study_results/replicates.csv` and `study_results/selection_frequency.csv` for the complete results.
+
+
+## Prediction rule ensembles in R
+
+The [pre/](pre/) directory contains a separate reproducibility pilot using Marjolein Fokkema's actual R implementation. It includes its own README, literature notes, test script and five-seed experiment on simulated educational data. The Python studies above are a distinct fixed-dictionary illustration; they do not implement PRE.
+
+To reproduce the R pilot, install R and the CRAN package \`pre\`, then run:
+
+```sh
+cd pre
+Rscript tests/test_metrics.R
+Rscript run.R
+```
+
+The R workflow also runs in GitHub Actions. Numerical results should be interpreted only after a successful run.
